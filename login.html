@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — DonationConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--primary:#2c3e50;--accent:#e74c3c;--light:#f5f7fa}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif}
+    body{background:linear-gradient(180deg,#eef3f7 0%, #ffffff 100%);color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:420px;background:#fff;border-radius:12px;padding:28px;box-shadow:0 8px 24px rgba(22,28,34,0.08)}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .brand i{color:var(--primary);font-size:28px}
+    .brand h1{font-size:20px;color:var(--primary)}
+    p.lead{color:#6b7280;margin-bottom:16px}
+
+    .form-group{margin-bottom:14px}
+    label{display:block;margin-bottom:6px;font-weight:600;color:#333}
+    input[type="text"],input[type="password"],input[type="email"]{width:100%;padding:10px 12px;border:1px solid #e6e9ee;border-radius:8px;font-size:14px}
+    .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+    .btn{padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-outline{background:transparent;border:1px solid #dfe6f0;color:var(--primary)}
+    .small{font-size:13px;color:#6b7280}
+
+    .footer-links{display:flex;gap:8px;margin-top:10px;color:#6b7280}
+    .link{color:var(--primary);text-decoration:none;font-weight:600}
+
+    .back{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:#6b7280;text-decoration:none}
+    .back i{transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="project.html" class="back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    <div class="brand">
+      <i class="fas fa-hands-helping"></i>
+      <h1>DonationConnect — Login</h1>
+    </div>
+    <p class="lead">Welcome back! Sign in with your account to continue.</p>
+
+    <form id="loginForm" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        <a href="register.html" class="btn btn-outline">Create account</a>
+      </div>
+
+      <div class="footer-links">
+        <span class="small">Forgot your password? <a href="#" class="link">Reset</a></span>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) {
+        alert('Invalid email or password — please try again or create an account.');
+        return;
+      }
+
+      // set current user and redirect to donations
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      alert('Signed in — redirecting to Donations page.');
+      window.location.href = 'DonationDB.html';
+    }
+  </script>
+</body>
+</html>

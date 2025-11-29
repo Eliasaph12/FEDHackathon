@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Request Form</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 45%;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+        button {
+            width: 100%;
+            background: #0077cc;
+            padding: 12px;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Donation Request</h2>
+
+        <form id="donationForm">
+            
+            <label>Name</label>
+            <input type="text" id="name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Delivery Address</label>
+            <textarea id="delivery" required></textarea>
+
+            <label>Pickup Point</label>
+            <input type="text" id="pickup" required>
+
+            <label>Type of Need</label>
+            <select id="type" required>
+                <option value="">--Select Need Type--</option>
+                <option>Food</option>
+                <option>Clothes</option>
+                <option>Stationary</option>
+                <option>Medical Supplies</option>
+                <option>Daily Essentials</option>
+                <option>Others</option>
+            </select>
+
+            <label>For organisations / others
+            </label>
+            <select id="organisations" required>
+                <option value="">--Select Target Group--</option>
+                <option>Orphanage</option>
+                <option>Pension Holders</option>
+                <option>Elderly People</option>
+                <option>Homeless</option>
+                <option>Disabled Individuals</option>
+                <option>Rural Families</option>
+            </select>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("donationForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let email = document.getElementById("email").value;
+            let delivery = document.getElementById("delivery").value;
+            let pickup = document.getElementById("pickup").value;
+            let type = document.getElementById("type").value;
+            let organisations = document.getElementById("organisations").value;
+
+            alert(
+                "Donation Request Submitted!\n\n" +
+                "Name: " + name + "\n" +
+                "Phone: " + phone + "\n" +
+                "Email: " + email + "\n" +
+                "Delivery Address: " + delivery + "\n" +
+                "Pickup Point: " + pickup + "\n" +
+                "Type of Need: " + type + "\n" +
+                "For: " + Organisations /(others)
+            );
+        });
+    </script>
+
+</body>
+</html>
